@@ -1,0 +1,25 @@
+public class Solution {
+    public int RomanToInt(string s) {
+        int total = 0;
+        int placeholder = 0;
+       Dictionary<char, int> roman = new Dictionary<char, int>(){
+            {'I', 1},
+            {'V', 5},
+            {'X', 10},
+            {'L', 50},
+            {'C', 100},
+            {'D', 500},
+            {'M', 1000}
+        };
+       foreach(char c in s)
+       {
+        if(placeholder >= roman[c])
+            total += placeholder;
+        else if(placeholder < roman[c])
+            total -= placeholder ;
+        placeholder = roman[c];
+       }
+
+       return total + placeholder;
+    }
+}
